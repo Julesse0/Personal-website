@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Shuba</title>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8"/>
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <link rel="icon" href="assert/favicon.jpg" sizes="any"/>
+    <style>
+        .shuba {
+            position: absolute;
+            width: 10%; 
+            height: 10%; 
+            cursor: pointer;
+        }
+        #score {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            font-size: 24px;
+            background-color: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="score">Score: 0</div>
+<img id="shuba" class="shuba" src="https://media1.tenor.com/m/cb525xq0ce4AAAAC/shuba-shuba.gif" alt="GIF Fuyant">
+
+<script>
+    let score = 0;
+
+    function positionAleatoire(image) {
+        const rect = image.getBoundingClientRect();
+        const randomTop = Math.random() * (window.innerHeight - rect.height);
+        const randomLeft = Math.random() * (window.innerWidth - rect.width);
+        image.style.top = randomTop + 'px';
+        image.style.left = randomLeft + 'px';
+    }
+
+    window.onload = function() {
+        const shubaImage = document.getElementById('shuba');
+        positionAleatoire(shubaImage);
+    };
+
+    document.addEventListener('mousemove', (souris) => {
+        const images = document.querySelectorAll('.shuba');
+
+        images.forEach(image => {
+            const rect = image.getBoundingClientRect();
+            const distance = Math.sqrt(
+                Math.pow(souris.clientX - (rect.left + rect.width / 2), 2) +
+                Math.pow(souris.clientY - (rect.top + rect.height / 2), 2)
+            );
+
+            if (distance < 100) {
+                const newTop = Math.random() * (window.innerHeight - rect.height);
+                const newLeft = Math.random() * (window.innerWidth - rect.width);
+
+                image.style.top = newTop + 'px';
+                image.style.left = newLeft + 'px';
+
+                const nouvelleImage = image.cloneNode(true);
+                document.body.appendChild(nouvelleImage);
+                nouvelleImage.style.top = Math.random() * (window.innerHeight - rect.height) + 'px';
+                nouvelleImage.style.left = Math.random() * (window.innerWidth - rect.width) + 'px';
+
+                score++;
+                document.getElementById('score').innerText = "Score: " + score;
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
